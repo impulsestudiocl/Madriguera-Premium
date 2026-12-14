@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La Madriguera — Café de Especialidad</title>
-<meta name="claude:search" content="Sitio web ilustrado de una cafetería de especialidad ficticia: la portada muestra la superficie y la madriguera bajo tierra, y al bajar se llega a una carta ilustrada en SVG semi-3D: cada bebida se ve por capas dentro de su vaso y cada plato en vista explosionada, con miniaturas en la lista y selector de leche. Incluye historia, un día en la cafetería, mapa dibujado, horarios en vivo y modo día y noche con una lámpara.">
+<meta name="claude:search" content="Sitio web de una cafetería de especialidad ficticia: el inicio muestra el sello girando que arma el título La Madriguera y, al bajar, un túnel se va cavando hasta la carta ilustrada en SVG semi-3D con selector de leche. Incluye historia, mapa dibujado, horarios en vivo y modo día y noche.">
 <script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('lm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
  --bg:#f2e9da;--bg2:#e9dcc6;--paper:#fbf6ec;--ink:#25170e;--mute:#6a5646;--line:rgba(37,23,14,.16);
  --acc:#a65818;--cherry:#b13d26;--leaf:#4f6b45;--grid:rgba(37,23,14,.07);--grass:#5f7a4f;
  --mapst:#f4ebdc;--mapbl:#dccab0;--mappj:#e6c08a;--tree:#7d9a6a;
- --soil:#f6ecdc;--navbg:rgba(244,236,223,.95);--dot:rgba(37,23,14,.13);
+ --soil:#f6ecdc;--glow:rgba(227,163,92,.3);--soil1:#7d5030;--soil2:#5a3820;--soil3:#3c2515;--navbg:rgba(244,236,223,.95);--dot:rgba(37,23,14,.13);
  --fo:#3b2213;--gl:#3b2213;--gf:rgba(255,255,255,.55);--gb:rgba(255,255,255,.42);--gh:#f8f4ec;--shd:rgba(70,35,10,.17);
  --disp:"Young Serif",Georgia,serif;--sans:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--hand:Caveat,"Segoe Print","Comic Sans MS",cursive;
  color-scheme:light;
@@ -22,7 +22,7 @@
 :root[data-mode=dark]{
  --bg:#1a110b;--bg2:#22170f;--paper:#2a1d14;--ink:#f0e5d1;--mute:#b7a389;--line:rgba(240,229,209,.15);
  --acc:#e8a55b;--cherry:#e5795a;--leaf:#9ab88a;--grid:rgba(240,229,209,.055);--grass:#33442e;
- --mapst:#3d2b1e;--mapbl:#24180f;--mappj:#5f4632;--tree:#3f5537;--navbg:rgba(28,19,12,.95);--dot:rgba(240,229,209,.1);
+ --mapst:#3d2b1e;--mapbl:#24180f;--mappj:#5f4632;--tree:#3f5537;--glow:rgba(227,163,92,.2);--soil1:#4c3121;--soil2:#352214;--soil3:#2c1b10;--navbg:rgba(28,19,12,.95);--dot:rgba(240,229,209,.1);
  --fo:#140b05;--gl:rgba(240,229,209,.85);--gf:rgba(255,255,255,.07);--gb:rgba(255,255,255,.1);--gh:#3e2f24;--shd:rgba(0,0,0,.42);
  color-scheme:dark;
 }
@@ -50,16 +50,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .eb{display:flex;align-items:center;gap:12px;font:600 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .eb i{font-style:normal;color:var(--acc);font-variant-numeric:tabular-nums}
 .eb::after{content:"";flex:0 0 48px;height:1px;background:currentColor;opacity:.35}
-.pre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .7s cubic-bezier(.6,0,.2,1),visibility .7s}
-.pre>div{display:flex;flex-direction:column;align-items:center;gap:18px}
-.pre .coin{width:60px;height:60px;animation:prein .8s both}
-.pre b{font:600 12px var(--sans);letter-spacing:.44em;padding-left:.44em;animation:prein .8s .12s both}
-.pre i{display:block;width:132px;height:1px;background:var(--line);position:relative;overflow:hidden}
-.pre i::after{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;animation:preb 1.1s .2s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes prein{from{opacity:0;transform:translateY(8px)}}
-@keyframes preb{to{transform:none}}
-.pre.out{opacity:0;visibility:hidden}
-html:not(.js) .pre{display:none}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 20px var(--disp);white-space:nowrap}
 .coin{width:34px;height:34px;border-radius:50%;overflow:hidden;background:#f6f1e7;flex:none;box-shadow:0 0 0 1px var(--line)}
 .coin img{width:100%;height:100%;transform:scale(1.42)}
@@ -93,85 +83,39 @@ html:not(.js) .pre{display:none}
 .meter .val{position:absolute;right:-2px;top:-24px;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;padding:2px 6px;border-radius:99px;background:var(--bg)}
 @media(max-width:1359px){.meter{display:none}}
 
-/* ========== hero: sky ========== */
-.sky{position:relative;overflow:hidden;padding:110px 0 clamp(34px,5vh,60px);min-height:56svh;display:flex;align-items:flex-end;background:linear-gradient(180deg,#f8f2e6,#efe1c7)}
-.night{position:absolute;inset:0;background:linear-gradient(180deg,#0f111a 0,#231d2b 70%,#3a2a2a);opacity:0;transition:opacity .8s}
-[data-mode=dark] .night{opacity:1}
-.sun{position:absolute;right:16%;top:18%;width:min(22vw,260px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fbe0a8 0,#f7d496 40%,rgba(247,212,150,0) 70%);transition:opacity .8s,transform 1.2s}
-[data-mode=dark] .sun{opacity:0;transform:translateY(60px)}
-.moon{position:absolute;right:20%;top:16%;width:62px;height:62px;border-radius:50%;box-shadow:inset -16px 8px 0 0 #f1e6c8;transform:rotate(-20deg) translateY(-40px);opacity:0;transition:opacity .8s,transform 1.2s}
-[data-mode=dark] .moon{opacity:1;transform:rotate(-20deg)}
-.stars{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
-[data-mode=dark] .stars{opacity:1}
-.tw{animation:tw 3s ease-in-out infinite alternate}
-@keyframes tw{to{opacity:.2}}
-.cloud{position:absolute;height:26px;border-radius:30px;background:rgba(255,255,255,.75);transition:opacity .8s;animation:drift 90s linear infinite}
-.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
-.cloud::before{width:44%;aspect-ratio:1;left:16%;bottom:40%}.cloud::after{width:30%;aspect-ratio:1;left:50%;bottom:30%}
-[data-mode=dark] .cloud{opacity:0}
-@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
-.city{position:absolute;left:0;right:0;bottom:0;height:80px;width:100%}
-.city .bld{fill:rgba(37,23,14,.07);transition:fill .8s}
-[data-mode=dark] .city .bld{fill:#0d0e16}
-.city .win{fill:#ffd58f;opacity:0;transition:opacity .8s}
-[data-mode=dark] .city .win{opacity:.75}
-.sky .w{position:relative;width:100%}
-.sky h1{font-size:clamp(44px,7.3vw,118px);line-height:.98;letter-spacing:-.015em;max-width:9.6em}
-.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.24em;margin-bottom:-.24em}
-.wd>span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.75,.15,1) forwards;animation-delay:calc(var(--d)*55ms + var(--h0,.1s))}
-.js .wd>span{--h0:1.1s}
-.hero-eb{margin-bottom:24px}
-@keyframes up{to{transform:none}}
-.u{position:relative}
-.u svg{position:absolute;left:-2%;bottom:-.17em;width:104%;height:.3em;overflow:visible}
-.u path{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s 2.1s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-
-/* ground */
-.ground{position:relative;height:90px;margin-top:-1px;background:transparent}
-.ground svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero .ground{background:linear-gradient(180deg,transparent 0 50%,#8b5d38 50%)}
-.gr{fill:var(--grass);transition:fill .8s}
-.skyfill{fill:#efe1c7;transition:fill .8s}
-[data-mode=dark] .skyfill{fill:#3a2a2a}
-
-/* ========== hero: under ========== */
-.under{position:relative;background:linear-gradient(180deg,#8b5d38,#7a4c2c);color:var(--soil);padding:clamp(26px,3.5vw,44px) 0 clamp(60px,8vw,100px)}
-.under .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 7vw minmax(0,1fr);align-items:start;z-index:2}
-.tun{position:absolute;left:50%;top:-1px;bottom:0;width:7.2vw;transform:translateX(-50%);background:linear-gradient(90deg,#140d08,#251810 22%,#2c1d13 50%,#251810 78%,#140d08)}
-.lede{font-size:clamp(16px,1.35vw,19px);max-width:30em;color:#f6ecdc}
-.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px;transition:transform .25s,background-color .25s}
-.btn.solid{background:#f6ecdc;color:#25170e}
-.btn.solid:hover{transform:translateY(-2px);background:#fff6e6}
-.btn.ghost{border:1px solid rgba(246,236,220,.45);color:#f6ecdc}
-.btn.ghost:hover{background:rgba(246,236,220,.1)}
-.btn svg{width:16px;height:16px}
-.quick{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;color:#ead9bf}
-.quick span{display:inline-flex;align-items:center;gap:8px}
-.house{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.house .hl{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#f3c98d;margin-right:8px}
-.house button{font-size:13px;min-height:36px;padding:0 13px;border-radius:99px;background:rgba(20,13,8,.35);border:1px solid rgba(246,236,220,.18);color:#f6ecdc;transition:background-color .2s}
-.house button:hover{background:rgba(20,13,8,.6)}
-.seal{--s:min(29vw,400px);position:relative;grid-column:3;justify-self:end;width:var(--s);aspect-ratio:1;margin-top:calc(var(--s) * -.64);margin-right:calc(var(--s) * .08)}
-.seal .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#f6f1e7;transform:rotate(var(--rot,0deg));box-shadow:0 30px 70px -25px rgba(20,10,3,.6),0 0 0 6px rgba(246,236,220,.12)}
-.seal .disc img{width:100%;height:100%;transform:scale(1.42)}
-.seal .ring{position:absolute;inset:-9%;width:118%;height:118%;animation:spin 70s linear infinite}
-.seal .ring text{font:500 12.5px var(--sans);letter-spacing:.3em;fill:#f3dfbf}
+/* ========== portada: el sello arma el título ========== */
+.intro{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:112px 20px 0;overflow:hidden;background:var(--bg);transition:background-color .6s}
+.intro .glow{position:absolute;left:50%;top:40%;width:min(1100px,140vw);aspect-ratio:1.5;transform:translate(-50%,-50%);background:radial-gradient(closest-side,var(--glow),rgba(0,0,0,0));pointer-events:none}
+.kick{position:relative;margin:0;font:600 11.5px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.crest{--s:clamp(120px,13vw,176px);position:relative;width:var(--s);aspect-ratio:1;margin-top:calc(var(--s) * .3);z-index:3}
+.crest .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#f6f1e7;box-shadow:0 0 0 6px var(--line),0 24px 60px -26px rgba(30,15,5,.65)}
+.crest .disc img{width:100%;height:100%;transform:scale(1.42);display:block}
+.crest .ring{position:absolute;inset:-22%;width:144%;height:144%;animation:spin 40s linear infinite}
+.crest .ring text{font:600 10.5px var(--sans);letter-spacing:.34em;fill:var(--mute)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.seal .glow{position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.28),rgba(255,200,120,0) 62%);pointer-events:none}
+.intro h1{position:relative;z-index:2;margin:clamp(14px,2.4vh,26px) 0 0;font-size:clamp(60px,12.6vw,200px);line-height:.95;letter-spacing:-.02em;white-space:nowrap}
+.intro h1 .chr{display:inline-block}
+.js .intro h1 .chr{opacity:0}
+.sub{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(16px,2.6vh,28px)}
+.sub p{margin:0;font:600 clamp(12.5px,1.15vw,15px)/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.sub .cta{font:600 11.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding-bottom:6px;border-bottom:1px solid currentColor;transition:opacity .2s}
+.sub .cta:hover{opacity:.7}
+.js .intro .fade{opacity:0}
+.horizon{position:relative;width:calc(100% + 40px);margin:auto -20px 0;height:120px}
+.horizon::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:var(--soil1);transition:background-color .6s}
+.horizon::after{content:"";position:absolute;left:0;right:0;bottom:46px;height:1px;background:var(--line)}
+.hole{position:absolute;left:50%;bottom:30px;width:92px;height:30px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#060403 55%,#140c07 100%);box-shadow:0 0 0 5px var(--soil2)}
 
-/* ========== strata ========== */
-.strata{position:relative;height:max(55.6vw,78vh);background:#7a4c2c;overflow:hidden}
-.strata>svg{position:absolute;inset:0;width:100%;height:100%}
-.dome{fill:var(--bg);transition:fill .6s}
-.root{fill:none;stroke:#d5b088;stroke-linecap:round;opacity:.75;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.2,1)}
-.strata.in .root{stroke-dashoffset:0}
-.notes{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:4% clamp(18px,4vw,48px) 16%}
-.note{max-width:300px;color:#f6ecdc;font:500 24px/1.05 var(--hand)}
-.note b{display:block;font:600 11.5px var(--sans);letter-spacing:.2em;color:#f3c98d;margin-bottom:8px;font-variant-numeric:tabular-nums}
-.note.r{margin-left:auto;text-align:right}
-@media(max-width:760px){.note{background:rgba(20,13,8,.62);padding:12px 16px;border-radius:12px;max-width:250px;font-size:21px}.note.r{text-align:left}}
+/* ========== bajada: el túnel se cava al bajar ========== */
+.down{position:relative;height:max(110vh,820px);background:linear-gradient(180deg,var(--soil1),var(--soil3));overflow:hidden}
+.down .strata-l{position:absolute;inset:0;width:100%;height:100%}
+.down .note{position:absolute;margin:0;max-width:280px;font:500 15px/1.5 var(--sans);color:#f0e0c6;z-index:5}
+.down .note b{display:block;font:600 11px var(--sans);letter-spacing:.22em;color:#f3c98d;margin-bottom:6px}
+.down::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:80px;background:var(--bg);clip-path:ellipse(70% 100% at 50% 100%);transition:background-color .6s}
+.tunnel{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:4;overflow:visible}
+.tunnel .t1{fill:none;stroke:#0d0805;stroke-width:46;stroke-linecap:round}
+.tunnel .t2{fill:none;stroke:#1d130c;stroke-width:34;stroke-linecap:round}
+@media(max-width:760px){.intro{padding-top:100px}.intro h1{font-size:13.6vw}.tunnel .t1{stroke-width:36}.tunnel .t2{stroke-width:26}.down .note{max-width:170px;font-size:13.5px}}
 
 /* ========== reveal ========== */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -358,10 +302,6 @@ html:not(.js) .pre{display:none}
 /* ========== responsive ========== */
 @media(max-width:1100px){.links a.x{display:none}}
 @media(max-width:960px){
- .under .w{grid-template-columns:minmax(0,1fr)}
- .tun{display:none}
- .seal{--s:min(48vw,300px);grid-column:1;grid-row:1;margin-top:calc(var(--s) * -.56 - 10px);margin-bottom:22px;margin-right:6%}
- .sky{padding-bottom:calc(min(48vw,300px) * .4)}
  .menu{grid-template-columns:minmax(0,1fr)}
  .side{display:none}
  .it .lam{margin:4px 0 22px}
@@ -384,7 +324,6 @@ html:not(.js) .pre{display:none}
 @media(max-width:640px){
  .links,.nav .pill{display:none}
  .lamp{margin-left:auto}
- .ground{height:70px}
  .row{padding:18px 0 16px}
  .ds{font-size:14px}
  .tab{padding:0 10px;font-size:14px}
@@ -406,7 +345,6 @@ html:not(.js) .pre{display:none}
 </head>
 <body>
 
-<div class="pre" id="pre" aria-hidden="true"><div><span class="coin"><img src="logo.webp" alt=""></span><b>LA MADRIGUERA</b><i></i></div></div>
 
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
  <linearGradient id="gCyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".16" stop-color="#000" stop-opacity=".06"/><stop offset=".3" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
@@ -441,7 +379,7 @@ html:not(.js) .pre{display:none}
    <a class="x" href="#nosotros">Nosotros</a>
    <a href="#visita">Visítanos</a>
   </nav>
-  <span class="pill" id="pill"><i></i><span>…</span></span>
+
   <button class="lamp" id="lamp" aria-pressed="false" title="Cambiar entre modo día y modo noche">
    <svg viewBox="0 0 22 40" aria-hidden="true">
     <g class="cord"><line x1="11" y1="-30" x2="11" y2="13" stroke="currentColor" stroke-width="1.2"/></g>
@@ -458,85 +396,34 @@ html:not(.js) .pre{display:none}
 
 <!-- ============ SUPERFICIE ============ -->
 <div class="hero" id="top" data-stop="Superficie">
- <section class="sky" aria-label="Portada">
-  <div class="night"></div>
-  <div class="sun"></div>
-  <div class="moon"></div>
-  <svg class="stars" id="stars" aria-hidden="true"></svg>
-  <span class="cloud" style="top:24%;width:140px;animation-delay:-20s"></span>
-  <span class="cloud" style="top:38%;width:90px;animation-duration:120s;animation-delay:-70s"></span>
-  <svg class="city" id="city" viewBox="0 0 1440 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-  <div class="w">
-   <p class="eb hero-eb">Café de especialidad<span class="hs"> · Barrio Bosquecillo</span> · Desde 2023</p>
-   <h1 id="h1">Tu refugio cálido antes de volver a la superficie.</h1>
+ <section class="intro" aria-label="Portada">
+  <div class="glow"></div>
+  <p class="kick fade">Café de especialidad<span class="hs"> · Barrio Bosquecillo</span> · Desde 2023</p>
+  <div class="crest" id="crest">
+   <svg class="ring" viewBox="0 0 236 236" aria-hidden="true"><defs><path id="rp" d="M118,118 m-100,0 a100,100 0 1,1 200,0 a100,100 0 1,1 -200,0"/></defs><text><textPath href="#rp">RECIÉN TOSTADO · MASA MADRE · HORNO PROPIO · DESDE 2023 · </textPath></text></svg>
+   <div class="disc"><img src="logo.webp" alt="Logo de La Madriguera: un tejón barista con delantal sostiene una taza humeante junto a una rama de cafeto"></div>
   </div>
- </section>
- <div class="ground" id="g1" aria-hidden="true"></div>
- <section class="under" aria-label="Presentación">
-  <div class="tun" aria-hidden="true"></div>
-  <div class="w">
-   <div>
-    <p class="lede">Café de especialidad recién tostado, panadería artesanal de masa madre y un rincón tranquilo para desconectar del ruido de la ciudad.</p>
-    <div class="ctas">
-     <a class="btn solid" href="#carta">Ver nuestra carta <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
-     <a class="btn ghost" href="#visita">Cómo llegar</a>
-    </div>
-    <p class="quick"><span id="qstat"><span class="dot"></span><span>…</span></span><span>Pasaje Los Avellanos 412 · Barrio Bosquecillo</span></p>
-    <div class="house"><span class="hl">De la casa</span>
-     <button data-go="1-0">Latte Miel &amp; Canela</button>
-     <button data-go="1-1">Cold Brew de la Madriguera</button>
-     <button data-go="0-6">Mocha de la Casa</button>
-     <button data-go="3-1">Sándwich Bosquecillo</button>
-    </div>
-   </div>
-   <div class="seal">
-    <div class="glow"></div>
-    <svg class="ring" viewBox="0 0 236 236" aria-hidden="true"><defs><path id="rp" d="M118,118 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"/></defs><text><textPath href="#rp">RECIÉN TOSTADO · MASA MADRE · HORNO PROPIO · DESDE 2023 · </textPath></text></svg>
-    <div class="disc"><img src="logo.webp" alt="Logo de La Madriguera: un tejón barista con delantal sostiene una taza humeante junto a una rama de cafeto"></div>
-   </div>
+  <h1 id="title" aria-label="La Madriguera">La Madriguera</h1>
+  <div class="sub fade">
+   <p>Tu refugio cálido antes de volver a la superficie</p>
+   <a class="cta" href="#carta">Ver la carta</a>
   </div>
+  <div class="horizon" aria-hidden="true"><div class="hole" id="hole"></div></div>
  </section>
 </div>
 
 <!-- ============ DESCENSO ============ -->
-<section class="strata" id="bajada" aria-label="Bajando a la madriguera">
- <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><radialGradient id="lampg"><stop offset="0" stop-color="#ffd59a" stop-opacity=".9"/><stop offset=".25" stop-color="#e8a55b" stop-opacity=".35"/><stop offset="1" stop-color="#e8a55b" stop-opacity="0"/></radialGradient></defs>
-  <rect width="1440" height="800" fill="#7a4c2c"/>
-  <path fill="#6b4124" d="M0 120 C240 90 480 150 720 122 S1200 92 1440 132 V800 H0Z"/>
-  <path fill="#5a361e" d="M0 250 C200 280 420 226 700 252 S1180 286 1440 240 V800 H0Z"/>
-  <path fill="#472a17" d="M0 380 C260 356 520 404 760 378 S1220 350 1440 392 V800 H0Z"/>
-  <path fill="#352012" d="M0 500 C300 522 560 480 820 506 S1240 528 1440 492 V800 H0Z"/>
-  <path fill="#26180f" d="M0 606 C260 592 520 626 780 604 S1240 588 1440 614 V800 H0Z"/>
-  <g id="stones"></g>
-  <g stroke-width="2.2">
-   <path class="root" d="M180 0 C170 50 212 90 190 140 S150 220 176 270 S206 330 188 370"/>
-   <path class="root" d="M190 140 C220 156 236 176 262 178" stroke-width="1.4"/>
-   <path class="root" d="M332 0 C346 40 300 80 320 126 S360 190 340 230"/>
-   <path class="root" d="M1080 0 C1064 60 1112 100 1090 160 S1050 236 1082 300 S1112 350 1094 392"/>
-   <path class="root" d="M1090 160 C1050 176 1040 198 1006 204" stroke-width="1.4"/>
-   <path class="root" d="M1262 0 C1276 34 1230 84 1252 136 S1290 184 1270 220"/>
-   <path class="root" d="M612 0 C600 30 572 52 580 92" stroke-width="1.5"/>
-  </g>
-  <path id="tun" d="M720 -10 L720 90 C720 170 850 190 852 270 S640 380 616 470 S720 610 720 700" fill="none" stroke="#140d08" stroke-width="104" stroke-linecap="round"/>
-  <path d="M720 -10 L720 90 C720 170 850 190 852 270 S640 380 616 470 S720 610 720 700" fill="none" stroke="#251810" stroke-width="80" stroke-linecap="round"/>
-  <path d="M852 262 C890 254 910 250 930 250" stroke="#251810" stroke-width="40" stroke-linecap="round" fill="none"/>
-  <ellipse cx="990" cy="248" rx="76" ry="40" fill="#140d08"/><ellipse cx="990" cy="250" rx="64" ry="30" fill="#251810"/>
-  <g id="stash"></g>
-  <path d="M616 470 C590 470 570 470 552 470" stroke="#251810" stroke-width="40" stroke-linecap="round" fill="none"/>
-  <ellipse cx="482" cy="466" rx="80" ry="44" fill="#140d08"/><ellipse cx="482" cy="468" rx="66" ry="34" fill="#251810"/>
-  <ellipse cx="466" cy="484" rx="27" ry="13" fill="#c98a45"/><path d="M450 480 l8 -5 M462 478 l8 -5 M474 478 l8 -5" stroke="#8c5a2a" stroke-width="2.5" stroke-linecap="round"/>
-  <ellipse cx="504" cy="488" rx="16" ry="9" fill="#b97b3c"/>
-  <path class="dome" d="M0 800 L0 778 C330 770 520 700 720 700 C920 700 1110 770 1440 778 L1440 800Z"/>
-  <circle id="lampc" cx="720" cy="0" r="70" fill="url(#lampg)"/>
-  <circle id="lampd" cx="720" cy="0" r="6" fill="#ffe3b5"/>
+<section class="down" id="bajada" aria-label="Bajando a la madriguera">
+ <svg class="strata-l" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 220 C300 200 600 250 900 228 S1300 200 1440 236" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2"/>
+  <path d="M0 470 C260 492 640 446 980 470 S1320 494 1440 466" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2"/>
+  <path d="M0 700 C340 684 700 722 1040 700 S1340 684 1440 706" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2"/>
  </svg>
- <div class="notes w">
-  <p class="note rv"><b>−2 m</b>aquí abajo, el ruido de la calle ya no llega</p>
-  <p class="note r rv"><b>−4 m</b>la despensa: grano de temporada de microtostadurías locales</p>
-  <p class="note rv"><b>−6 m</b>el horno, encendido desde la madrugada</p>
- </div>
+ <p class="note rv" style="right:6%;top:16%;text-align:right"><b>−2 M</b>Aquí abajo, el ruido de la calle ya no llega.</p>
+ <p class="note rv" style="left:6%;top:58%"><b>−4 M</b>La despensa: grano de temporada de microtostadurías locales.</p>
+ <p class="note rv" style="right:6%;top:80%;text-align:right"><b>−6 M</b>El horno, encendido desde la madrugada.</p>
 </section>
+<svg class="tunnel" id="tunnel" aria-hidden="true"><path class="t1" id="t1"/><path class="t2" id="t2"/></svg>
 
 <!-- ============ CARTA ============ -->
 <section class="ch" id="carta" data-stop="Carta">
@@ -777,13 +664,6 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const bean=(x,y,s,r,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)}) scale(${s})"><ellipse rx="9" ry="12.5" fill="${c}"/><path d="M0 -11 C-4 -4 4 4 0 11" stroke="rgba(0,0,0,.45)" stroke-width="1.8" fill="none"/></g>`;
 
-/* ---------- pantalla de carga (breve; se quita al cargar o a los 2,2 s) ---------- */
-{
- const pre=$('#pre'),out=()=>pre.classList.add('out');
- if(document.readyState==='complete')setTimeout(out,300);else addEventListener('load',()=>setTimeout(out,300));
- setTimeout(out,2200);
-}
-
 /* ---------- modo día / noche ---------- */
 const lamp=$('#lamp');
 function setMode(m,save){
@@ -798,76 +678,39 @@ lamp.addEventListener('click',()=>{
  setMode(root.dataset.mode==='dark'?'light':'dark',true);
 });
 
-/* ---------- titular palabra a palabra ---------- */
-{
- const h=$('#h1'),txt=h.textContent.trim(),words=txt.split(' ');
- h.setAttribute('aria-label',txt);
- h.innerHTML=words.map((w,i)=>{
-  const last=i===words.length-1;
-  const inner=last?`<span class="u">${w.replace('.','')}<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C60 4 120 18 180 9 S270 6 296 11"/></svg></span>.`:w;
-  return `<span class="wd" aria-hidden="true"><span style="--d:${i}">${inner}</span></span>`;
- }).join(' ');
+/* ---------- portada: el sello gira y de él salen las letras del título ---------- */
+const tunHole=$('#hole'),tunEl=$('#tunnel'),tunT=[$('#t1'),$('#t2')],titleEl=$('#title'),crestEl=$('#crest');
+let tunLen=0,tunReady=false;
+titleEl.innerHTML=[...titleEl.textContent].map(c=>`<span class="chr" aria-hidden="true">${c===' '?'&nbsp;':c}</span>`).join('');
+const pbox=e=>{const r=e.getBoundingClientRect();return{x:r.left+r.width/2+scrollX,y:r.top+r.height/2+scrollY,w:r.width,h:r.height}};
+/* túnel: desde la boca del hoyo, serpentea por la tierra y termina justo antes de la carta */
+function buildTunnel(){
+ const H=pbox(tunHole),C=$('#carta').getBoundingClientRect().top+scrollY,W=innerWidth,cx=H.x,y0=H.y,k=W<760?.3:.34;
+ const d=`M${cx} ${y0} C${cx} ${y0+140} ${cx-W*k} ${y0+120} ${cx-W*k} ${y0+330} S${cx+W*k} ${y0+520} ${cx+W*k*.9} ${y0+720} S${cx-W*k*.5} ${C-300} ${cx} ${C-118}`;
+ tunEl.setAttribute('height',C+40);
+ tunT.forEach(p=>p.setAttribute('d',d));
+ tunLen=tunT[0].getTotalLength();
+ tunT.forEach(p=>{p.style.strokeDasharray=tunLen});
 }
-
-/* ---------- cielo: estrellas y ciudad ---------- */
-{
- let s='';
- for(let i=0;i<70;i++){const x=(rnd()*100).toFixed(2),y=(rnd()*70).toFixed(2),r=(rnd()*1.2+.4).toFixed(2);s+=`<circle cx="${x}%" cy="${y}%" r="${r}" fill="#fff4dc"${i%6?'':` class="tw" style="animation-delay:-${(rnd()*3).toFixed(1)}s"`}/>`}
- $('#stars').innerHTML=s;
- let c='',x=0;
- while(x<1440){
-  const w=30+rnd()*70,h=18+rnd()*58;
-  if(x<560||x>880){
-   c+=`<rect class="bld" x="${x.toFixed(0)}" y="${(80-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}"/>`;
-   for(let k=0;k<3;k++)if(rnd()<.5)c+=`<rect class="win" x="${(x+6+rnd()*(w-14)).toFixed(0)}" y="${(80-h+6+rnd()*(h-14)).toFixed(0)}" width="3" height="4"/>`;
-  }
-  x+=w+2+rnd()*10;
- }
- $('#city').innerHTML=c;
+function digTunnel(){
+ if(!tunReady)return;
+ const C=$('#carta').getBoundingClientRect().top+scrollY,end=C-innerHeight*.55;
+ const p=Math.max(0,Math.min(1,scrollY/Math.max(1,end)));
+ tunT.forEach(t=>{t.style.strokeDashoffset=tunLen*(1-p)});
 }
-
-/* ---------- suelo con pasto, letrero y cafeto ---------- */
-{
- let g='';
- for(let x=0;x<1440;x+=6){
-  if(x>682&&x<758)continue;
-  const y=46+Math.sin(x/90)*3,h=9+rnd()*15,l=(rnd()-.5)*8;
-  g+=`<path d="M${x} ${(y+3).toFixed(1)} Q${(x+l).toFixed(1)} ${(y-h/2).toFixed(1)} ${(x+l*1.6).toFixed(1)} ${(y-h).toFixed(1)} Q${(x+2+l).toFixed(1)} ${(y-h/2).toFixed(1)} ${x+4} ${(y+3).toFixed(1)}Z"/>`;
- }
- let leaves='';
- [[812,30,-30],[826,22,20],[840,32,60],[820,40,-60],[846,18,-10],[804,18,40]].forEach(([x,y,r])=>leaves+=`<ellipse cx="${x}" cy="${y}" rx="9" ry="4.5" transform="rotate(${r} ${x} ${y})" fill="#4f6b45"/>`);
- [[818,30],[823,34],[830,29],[836,38],[828,40]].forEach(([x,y])=>leaves+=`<circle cx="${x}" cy="${y}" r="3.3" fill="#b8402a"/>`);
- $('#g1').innerHTML=`<svg viewBox="0 0 1440 90" preserveAspectRatio="xMidYMax slice">
-  <rect width="1440" height="50" class="skyfill"/>
-  <path fill="#8b5d38" d="M0 48 C200 44 420 52 660 47 C690 46 698 50 720 50 C742 50 750 46 780 47 C1020 52 1240 44 1440 48 V90 H0Z"/>
-  <path fill="#140d08" d="M686 90 C686 62 700 52 720 52 C740 52 754 62 754 90Z"/>
-  <path fill="#251810" d="M693 90 C693 66 705 58 720 58 C735 58 747 66 747 90Z"/>
-  <path d="M826 50 C826 40 824 30 826 16" stroke="#5a3a26" stroke-width="2.5" fill="none"/>${leaves}
-  <rect x="620" y="12" width="5" height="38" fill="#6b4428"/>
-  <path d="M588 12 H650 L660 22 L650 32 H588Z" fill="#c9965e" stroke="#6b4428" stroke-width="1.5"/>
-  <text x="619" y="27" text-anchor="middle" font-family="Young Serif,serif" font-size="12" fill="#3b2414">CAFÉ</text>
-  <g class="gr">${g}</g></svg>`;
+function intro(){
+ buildTunnel();tunReady=true;digTunnel();
+ if(reduce){titleEl.querySelectorAll('.chr').forEach(c=>c.style.opacity=1);$$('.intro .fade').forEach(e=>e.style.opacity=1);return}
+ const ez='cubic-bezier(.2,.8,.2,1)',S=pbox(crestEl);
+ crestEl.animate([{transform:'scale(.55) rotate(-200deg)',opacity:0},{transform:'none',opacity:1}],{duration:1100,fill:'both',easing:ez});
+ [...titleEl.querySelectorAll('.chr')].forEach((c,i)=>{
+  const b=pbox(c),dx=S.x-b.x,dy=S.y-b.y,r=(i%2?1:-1)*(40+i*9);
+  c.animate([{transform:`translate(${dx}px,${dy}px) scale(.12) rotate(${r}deg)`,opacity:0},{opacity:1,offset:.25},{transform:'none',opacity:1}],{duration:1050,delay:650+i*55,fill:'both',easing:ez});
+ });
+ $$('.intro .fade').forEach((e,i)=>e.animate([{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],{duration:800,delay:1500+i*150,fill:'both',easing:ez}));
 }
-
-/* ---------- estratos: piedras, granos, raíces ---------- */
-const tun=$('#tun'),tlen=tun.getTotalLength();
-{
- const pts=[];for(let i=0;i<=60;i++)pts.push(tun.getPointAtLength(tlen*i/60));
- const domeY=x=>700+78*((x-720)/720)**2;
- const near=(x,y)=>pts.some(p=>Math.hypot(p.x-x,p.y-y)<92)||Math.hypot(x-990,y-248)<100||Math.hypot(x-482,y-466)<105||y>domeY(x)-18;
- const cols=['#a57a52','#94694a','#6e4c33','#b58c63','#5c3f2b'];
- let s='';
- for(let i=0;i<110;i++){
-  const x=rnd()*1440,y=20+rnd()*740;
-  if(near(x,y))continue;
-  if(rnd()<.13)s+=bean(x,y,.8+rnd()*.5,rnd()*180,'#3b2213');
-  else{const rx=3+rnd()*12;s+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${rx.toFixed(1)}" ry="${(rx*(.5+rnd()*.3)).toFixed(1)}" fill="${cols[i%5]}" opacity="${(.35+rnd()*.5).toFixed(2)}"/>`}
- }
- $('#stones').innerHTML=s;
- let st='';for(let i=0;i<14;i++)st+=bean(950+rnd()*80,236+rnd()*22,.75,rnd()*180,i%3?'#5a311a':'#7a4524');
- $('#stash').innerHTML=st;
- $$('.root').forEach(r=>r.style.setProperty('--l',Math.ceil(r.getTotalLength())));
-}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(intro));
+addEventListener('load',()=>{buildTunnel();digTunnel()});
 
 /* ---------- ilustraciones de "un día" ---------- */
 {
@@ -1299,7 +1142,7 @@ setCat(0);pick(0);
  else if(hr<o){msg=`Cerrado · abre hoy a las ${f(o)}`;short=`Abre ${f(o)}`}
  else{const n=(day+1)%7;msg=`Cerrado · abre ${n===0?'el lunes':'mañana'} a las ${f(H[n][0])}`;short='Cerrado'}
  const nm=open?`Abierto · hasta ${f(c)}`:hr<o?`Cerrado · abre ${f(o)}`:`Cerrado · abre ${(day+1)%7===0?'el lunes':'mañana'}`;
- [['#pill',nm],['#pill2',msg],['#qstat',msg],['#dstat',short]].forEach(([s,t])=>{const e=$(s);e.classList.toggle('open',open);e.lastElementChild.textContent=t});
+ [['#pill2',msg],['#dstat',short]].forEach(([s,t])=>{const e=$(s);if(!e)return;e.classList.toggle('open',open);e.lastElementChild.textContent=t});
  const a=6,z=23,pc=h=>((h-a)/(z-a)*100).toFixed(2)+'%';
  $('#hours').innerHTML=`<div class="axis"><span></span><div><span>06</span><span>10</span><span>14</span><span>18</span><span>22</span></div><span></span></div>`+
   H.map(([o,c],i)=>`<div class="hr${i===day?' today':''}"><span>${D[i]}</span><div class="tr"><i style="left:${pc(o)};width:calc(${pc(c)} - ${pc(o)})"></i>${i===day&&hr>=a&&hr<=z?`<b class="now" style="left:${pc(hr)}"></b>`:''}</div><span class="t">${f(o)} – ${f(c)}</span></div>`).join('');
@@ -1326,8 +1169,7 @@ document.addEventListener('click',async e=>{
 
 /* ---------- scroll: nav, medidor, lámpara del túnel, sello, dock ---------- */
 {
- const nav=$('#nav'),meter=$('#meter'),knob=$('#knob'),val=$('#mval'),sky=$('.sky'),hero=$('.hero'),strata=$('.strata'),dock=$('#dock'),exit=$('.exit');
- const lc=$('#lampc'),ld=$('#lampd'),disc=$('.seal .disc');
+ const nav=$('#nav'),meter=$('#meter'),knob=$('#knob'),val=$('#mval'),hero=$('.hero'),dock=$('#dock'),exit=$('.exit');
  const stops=$$('[data-stop]');let marks=[];
  const navl=$$('.links a').map(a=>[$(a.getAttribute('href')),a]);
  function layout(){
@@ -1344,25 +1186,19 @@ document.addEventListener('click',async e=>{
  function frame(){
   ticking=false;
   const y=scrollY,vh=innerHeight,max=Math.max(1,document.documentElement.scrollHeight-vh),f=Math.min(1,y/max);
-  nav.classList.toggle('solid',y>sky.offsetHeight-90);
+  nav.classList.toggle('solid',y>60);
+  digTunnel();
   navl.forEach(([s,a])=>{const r=s.getBoundingClientRect();a.classList.toggle('on',r.top<vh*.45&&r.bottom>vh*.45)});
   knob.style.top=f*100+'%';
   const d=f>.97?0:Math.min(12,f*1.15*12);
   val.textContent=(d<.05?'0,0':'−'+d.toFixed(1).replace('.',','))+' m';
   let on=0;marks.forEach((m,i)=>{if(y+vh/2>=m.top)on=i});marks.forEach((m,i)=>m.a.classList.toggle('on',i===on));
   const hb=hero.offsetHeight;
-  if(y<hb&&!reduce)disc.style.setProperty('--rot',(y*.1)+'deg');
   dock.classList.toggle('show',y>hb*.7&&y+vh<exit.offsetTop+120);
-  const st=strata.offsetTop,sh=strata.offsetHeight;
-  if(y+vh>st&&y<st+sh){
-   const p=Math.max(0,Math.min(1,(y+vh*.5-st)/sh));
-   const pt=tun.getPointAtLength(p*tlen);
-   lc.setAttribute('cx',pt.x);lc.setAttribute('cy',pt.y);ld.setAttribute('cx',pt.x);ld.setAttribute('cy',pt.y);
-  }
  }
  const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
  addEventListener('scroll',req,{passive:true});
- let rt;addEventListener('resize',()=>{layout();req();clearTimeout(rt);rt=setTimeout(()=>{if(cur>=0)draw()},200)});
+ let rt;addEventListener('resize',()=>{if(tunReady)buildTunnel();layout();req();clearTimeout(rt);rt=setTimeout(()=>{if(cur>=0)draw()},200)});
  addEventListener('load',()=>{layout();req()});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layout();req()});
  layout();frame();
