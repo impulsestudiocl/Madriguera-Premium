@@ -14,7 +14,7 @@
  --bg:#f2e9da;--bg2:#e9dcc6;--paper:#fbf6ec;--ink:#25170e;--mute:#6a5646;--line:rgba(37,23,14,.16);
  --acc:#a65818;--cherry:#b13d26;--leaf:#4f6b45;--grid:rgba(37,23,14,.07);--grass:#5f7a4f;
  --mapst:#f4ebdc;--mapbl:#dccab0;--mappj:#e6c08a;--tree:#7d9a6a;
- --soil:#f6ecdc;--glow:rgba(227,163,92,.3);--soil1:#7d5030;--soil2:#5a3820;--soil3:#3c2515;--navbg:rgba(244,236,223,.95);--dot:rgba(37,23,14,.13);
+ --soil:#f6ecdc;--glow:rgba(227,163,92,.3);--glow2:rgba(196,120,60,.16);--wave:rgba(166,88,24,.2);--soil1:#7d5030;--soil2:#5a3820;--soil3:#3c2515;--navbg:rgba(244,236,223,.95);--dot:rgba(37,23,14,.13);
  --fo:#3b2213;--gl:#3b2213;--gf:rgba(255,255,255,.55);--gb:rgba(255,255,255,.42);--gh:#f8f4ec;--shd:rgba(70,35,10,.17);
  --disp:"Young Serif",Georgia,serif;--sans:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;--hand:Caveat,"Segoe Print","Comic Sans MS",cursive;
  color-scheme:light;
@@ -22,7 +22,7 @@
 :root[data-mode=dark]{
  --bg:#1a110b;--bg2:#22170f;--paper:#2a1d14;--ink:#f0e5d1;--mute:#b7a389;--line:rgba(240,229,209,.15);
  --acc:#e8a55b;--cherry:#e5795a;--leaf:#9ab88a;--grid:rgba(240,229,209,.055);--grass:#33442e;
- --mapst:#3d2b1e;--mapbl:#24180f;--mappj:#5f4632;--tree:#3f5537;--glow:rgba(227,163,92,.2);--soil1:#4c3121;--soil2:#352214;--soil3:#2c1b10;--navbg:rgba(28,19,12,.95);--dot:rgba(240,229,209,.1);
+ --mapst:#3d2b1e;--mapbl:#24180f;--mappj:#5f4632;--tree:#3f5537;--glow:rgba(227,163,92,.2);--glow2:rgba(160,90,40,.14);--wave:rgba(227,163,92,.16);--soil1:#4c3121;--soil2:#352214;--soil3:#2c1b10;--navbg:rgba(28,19,12,.95);--dot:rgba(240,229,209,.1);
  --fo:#140b05;--gl:rgba(240,229,209,.85);--gf:rgba(255,255,255,.07);--gb:rgba(255,255,255,.1);--gh:#3e2f24;--shd:rgba(0,0,0,.42);
  color-scheme:dark;
 }
@@ -85,15 +85,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 
 /* ========== portada: el sello arma el título ========== */
 .intro{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:112px 20px 0;overflow:hidden;background:var(--bg);transition:background-color .6s}
-.intro .glow{position:absolute;left:50%;top:40%;width:min(1100px,140vw);aspect-ratio:1.5;transform:translate(-50%,-50%);background:radial-gradient(closest-side,var(--glow),rgba(0,0,0,0));pointer-events:none}
-.kick{position:relative;margin:0;font:600 11.5px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.intro .glow,.intro .glow2{will-change:transform}
+.intro .glow2{position:absolute;left:30%;top:62%;width:min(800px,110vw);aspect-ratio:1.3;border-radius:50%;background:radial-gradient(closest-side,var(--glow2),rgba(0,0,0,0));pointer-events:none;animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(-54%,-52%) scale(1)}to{transform:translate(-46%,-47%) scale(1.08)}}
+@keyframes drift2{from{transform:translate(-50%,-50%)}to{transform:translate(-20%,-58%) scale(1.15)}}
+.waves{position:absolute;left:50%;top:0;width:0;height:0;pointer-events:none}
+.waves i{position:absolute;left:0;top:0;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;border:1px solid var(--wave);opacity:0;animation:wave 12s cubic-bezier(.2,.6,.3,1) infinite}
+.waves i:nth-child(2){animation-delay:3s}.waves i:nth-child(3){animation-delay:6s}.waves i:nth-child(4){animation-delay:9s}
+@keyframes wave{0%{transform:scale(.9);opacity:0}12%{opacity:1}100%{transform:scale(7.5);opacity:0}}
+.intro .glow{animation:drift1 22s ease-in-out infinite alternate;position:absolute;left:50%;top:40%;width:min(1100px,140vw);aspect-ratio:1.5;transform:translate(-50%,-50%);background:radial-gradient(closest-side,var(--glow),rgba(0,0,0,0));pointer-events:none}
+.kick{position:relative;margin:auto 0 0;font:600 11.5px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 .crest{--s:clamp(120px,13vw,176px);position:relative;width:var(--s);aspect-ratio:1;margin-top:calc(var(--s) * .3);z-index:3}
 .crest .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#f6f1e7;box-shadow:0 0 0 6px var(--line),0 24px 60px -26px rgba(30,15,5,.65)}
 .crest .disc img{width:100%;height:100%;transform:scale(1.42);display:block}
 .crest .ring{position:absolute;inset:-22%;width:144%;height:144%;animation:spin 40s linear infinite}
 .crest .ring text{font:600 10.5px var(--sans);letter-spacing:.34em;fill:var(--mute)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.intro h1{position:relative;z-index:2;margin:clamp(14px,2.4vh,26px) 0 0;font-size:clamp(60px,12.6vw,200px);line-height:.95;letter-spacing:-.02em;white-space:nowrap}
+.intro h1{position:relative;z-index:2;margin:clamp(14px,2.4vh,26px) 0 0;font-size:clamp(60px,12.6vw,240px);line-height:.95;letter-spacing:-.02em;white-space:nowrap}
 .intro h1 .chr{display:inline-block}
 .js .intro h1 .chr{opacity:0}
 .sub{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(16px,2.6vh,28px)}
@@ -397,7 +405,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 <!-- ============ SUPERFICIE ============ -->
 <div class="hero" id="top" data-stop="Superficie">
  <section class="intro" aria-label="Portada">
-  <div class="glow"></div>
+  <div class="glow"></div><div class="glow2"></div>
+  <div class="waves" id="waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <p class="kick fade">Café de especialidad<span class="hs"> · Barrio Bosquecillo</span> · Desde 2023</p>
   <div class="crest" id="crest">
    <svg class="ring" viewBox="0 0 236 236" aria-hidden="true"><defs><path id="rp" d="M118,118 m-100,0 a100,100 0 1,1 200,0 a100,100 0 1,1 -200,0"/></defs><text><textPath href="#rp">RECIÉN TOSTADO · MASA MADRE · HORNO PROPIO · DESDE 2023 · </textPath></text></svg>
@@ -698,7 +707,9 @@ function digTunnel(){
  const p=Math.max(0,Math.min(1,scrollY/Math.max(1,end)));
  tunT.forEach(t=>{t.style.strokeDashoffset=tunLen*(1-p)});
 }
+function placeWaves(){const w=$('#waves'),c=crestEl.getBoundingClientRect(),i=w.parentElement.getBoundingClientRect();w.style.top=(c.top+c.height/2-i.top)+'px'}
 function intro(){
+ placeWaves();
  buildTunnel();tunReady=true;digTunnel();
  if(reduce){titleEl.querySelectorAll('.chr').forEach(c=>c.style.opacity=1);$$('.intro .fade').forEach(e=>e.style.opacity=1);return}
  const ez='cubic-bezier(.2,.8,.2,1)',S=pbox(crestEl);
@@ -710,7 +721,8 @@ function intro(){
  $$('.intro .fade').forEach((e,i)=>e.animate([{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],{duration:800,delay:1500+i*150,fill:'both',easing:ez}));
 }
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(intro));
-addEventListener('load',()=>{buildTunnel();digTunnel()});
+addEventListener('load',()=>{placeWaves();buildTunnel();digTunnel()});
+addEventListener('resize',placeWaves);
 
 /* ---------- ilustraciones de "un día" ---------- */
 {
